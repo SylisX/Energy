@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Energy Predictor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+</head>
+
+<body id="mainBody" class="default-theme">
+
+<div class="container center" id="containerBox">
+
+<h2>⚡ Energy Predictor</h2>
+
+<form action="/predict" method="post">
+
+<select name="type" id="typeSelect" required>
+    <option value="">Select Model</option>
+    <option value="solar">Solar</option>
+    <option value="wind">Wind</option>
+</select>
+
+<br><br>
+
+<div id="inputSection" style="display:none;">
+
+<div class="input-group">
+    <select name="city" id="cityDropdown" required>
+        <option value="">Select City</option>
+        {% for city in cities %}
+            <option value="{{ city }}">{{ city }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+<br>
+
+<div id="solarInput" style="display:none;">
+    <input type="number" name="area" placeholder="Panel Area (m²)">
+</div>
+
+<div id="windInput" style="display:none;">
+    <input type="number" name="radius" placeholder="Rotor Radius (m)">
+</div>
+
+<br>
+
+<input type="number" name="efficiency" placeholder="Efficiency (%)" required>
+
+<br><br>
+
+<button type="submit">Predict</button>
+
+</div>
+
+</form>
+
+<hr>
+
+{% if annual %}
+<h3>Annual Energy: {{ annual }} kWh</h3>
+{% endif %}
+
+{% if table %}
+<div class="table-box">
+{{ table|safe }}
+</div>
+{% endif %}
+
+{% if line_graph %}
+<img src="/static/line.png?v=1" class="graph">
+{% endif %}
+
+{% if bar_graph %}
+<img src="/static/bar.png?v=1" class="graph">
+{% endif %}
+
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+
+{% if line_graph or bar_graph %}
+<a href="/" class="home-btn">⬅ Back to Model Selection</a>
+{% endif %}
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const typeSelect = document.getElementById("typeSelect");
+    const inputSection = document.getElementById("inputSection");
+    const solarInput = document.getElementById("solarInput");
+    const windInput = document.getElementById("windInput");
+    const container = document.getElementById("containerBox");
+    const body = document.getElementById("mainBody");
+
+    typeSelect.addEventListener("change", function () {
+
+        let type = this.value;
+
+        // input show/hide
+        inputSection.style.display = (type ? "block" : "none");
+        solarInput.style.display = (type === "solar") ? "block" : "none";
+        windInput.style.display = (type === "wind") ? "block" : "none";
+
+        // background theme switch
+        body.classList.remove("solar-theme", "wind-theme", "default-theme");
+
+        if (type === "solar") {
+            body.classList.add("solar-theme");
+        } 
+        else if (type === "wind") {
+            body.classList.add("wind-theme");
+        } 
+        else {
+            body.classList.add("default-theme");
+        }
+
+        // smooth container movement
+        container.classList.remove("left", "right", "center");
+
+        if (type === "solar") {
+            container.classList.add("right");
+        } 
+        else if (type === "wind") {
+            container.classList.add("left");
+        } 
+        else {
+            container.classList.add("center");
+        }
+
+    });
+
+    $('#cityDropdown').select2({
+        placeholder: "Select or search city",
+        allowClear: true,
+        width: '220px'
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Arial;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    width: 100%;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-attachment: scroll;
+
+    transition: all 0.5s ease;
+    color: #0b3d2e;
+
+    overflow-x: hidden;
+}
+
+/* ===================== */
+/* MAIN CONTAINER */
+/* ===================== */
+.container {
+    position: absolute;
+    top: 50%;
+
+    width: 420px;
+    text-align: center;
+    padding: 25px;
+
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    border-radius: 12px;
+
+    transition: left 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ===================== */
+/* POSITION STATES */
+/* ===================== */
+.center {
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.left {
+    left: 3%;
+    transform: translateY(-50%);
+}
+
+.right {
+    left: 97%;
+    transform: translate(-100%, -50%);
+}
+
+/* ===================== */
+/* INPUTS (IMPROVED READABILITY) */
+/* ===================== */
+input, select, button {
+    width: 220px;
+    padding: 10px;
+    margin: 8px;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+
+    color: #0b3d2e;
+
+    /* ✨ readability boost */
+    text-shadow: 0 0 2px rgba(255,255,255,0.4);
+    border-radius: 6px;
+}
+
+/* PLACEHOLDER FIX (IMPORTANT) */
+input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+}
+
+/* FOCUS EFFECT */
+input:focus, select:focus {
+    outline: none;
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+/* BUTTON */
+button {
+    background: rgba(0,100,80,0.85);
+    color: white;
+    border: none;
+    cursor: pointer;
+
+    text-shadow: 0 0 6px rgba(0,0,0,0.4);
+}
+
+/* ===================== */
+/* HEADINGS FIX (IMPORTANT FOR YOUR ISSUE) */
+/* ===================== */
+.container h1,
+.container h2,
+.container h3 {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(0,0,0,0.7),
+                 0 0 12px rgba(255,255,255,0.2);
+}
+
+/* GRAPH */
+.graph {
+    width: 80%;
+    margin-top: 20px;
+}
+
+/* TABLE */
+.table-box {
+    margin-top: 20px;
+}
+
+/* CITY WRAPPER */
+.input-group {
+    display: flex;
+    justify-content: center;
+}
+
+/* SELECT2 FIX */
+.select2-container--default .select2-selection--single {
+    background: rgba(255,255,255,0.12) !important;
+    border: 1px solid rgba(255,255,255,0.25) !important;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.select2-selection__rendered {
+    color: #ffffff !important;
+    text-shadow: 0 0 4px rgba(0,0,0,0.6);
+}
+
+.select2-container {
+    width: 220px !important;
+}
+
+/* HOME BUTTON */
+.home-btn {
+    display: inline-block;
+    margin-top: 20px;
+
+    padding: 10px 15px;
+    border-radius: 10px;
+
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    float: right;
+    transition: all 0.3s ease;
+
+    text-shadow: 0 0 6px rgba(0,0,0,0.6);
+}
+
+.home-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* ===================== */
+/* THEMES */
+/* ===================== */
+.default-theme {
+    background: url("/static/default.jpg") center/cover no-repeat;
+}
+
+.solar-theme {
+    background: url("/static/solar.jpg") center/cover no-repeat;
+}
+
+.wind-theme {
+    background: url("/static/wind.jpg") center/cover no-repeat;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+}
