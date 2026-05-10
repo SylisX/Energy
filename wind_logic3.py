@@ -6,7 +6,7 @@ import os
 # --------------------- Load Dataset & Model ---------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-df = pd.read_csv(os.path.join(BASE_DIR, "data/wind_dataset_v3.csv"))
+df = pd.read_csv(os.path.join(BASE_DIR, "data", "wind_dataset_v3.csv"))
 model = joblib.load(os.path.join(BASE_DIR, "model", "wind_model3.pkl"))
 
 # Clean city names
