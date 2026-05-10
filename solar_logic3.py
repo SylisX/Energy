@@ -1,9 +1,13 @@
 import pandas as pd
+import numpy as np
 import joblib
+import os
 
 # --------------------- Load Dataset & Model ---------------------
-df = pd.read_csv("data/solar_dataset_v3.csv") 
-model = joblib.load("model/solar_model3.pkl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+df = pd.read_csv(os.path.join(BASE_DIR, "data/solar_dataset_v3.csv"))
+model = joblib.load(os.path.join(BASE_DIR, "model", "solar_model3.pkl"))
 
 # Clean city names
 df['City_clean'] = df['City'].str.strip().str.lower()
