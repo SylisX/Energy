@@ -8,20 +8,24 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(BASE_DIR, "data", "wind_dataset_v3.csv")
 MODEL_PATH = os.path.join(BASE_DIR, "model", "wind_model3.pkl")
 
-# --------------------- Lazy Loading ---------------------
+# --------------------- Lazy Globals ---------------------
 df = None
 model = None
+loaded = False
 
 
 def load_resources():
-    global df, model
+    global df, model, loaded
 
-    if df is None:
-        df = pd.read_csv(DATA_PATH)
-        df['City_clean'] = df['City'].str.strip().str.lower()
+    if loaded:
+        return
 
-    if model is None:
-        model = joblib.load(MODEL_PATH)
+    df = pd.read_csv(DATA_PATH)
+    df['City_clean'] = df['City'].str.strip().str.lower()
+
+    model = joblib.load(MODEL_PATH)
+
+    loaded = True
 
 
 # --------------------- Prediction Function ---------------------
@@ -31,10 +35,13 @@ def predict_wind_energy(city_name, rotor_radius, efficiency=35):
 
     city_name_clean = city_name.strip().lower()
 
-    if city_name_clean not in df['City_clean'].values:
+    # faster lookup (better than scanning .values each time)
+    city_mask = df['City_clean'] == city_name_clean
+
+    if not city_mask.any():
         return None, "City not found!"
 
-    city_data = df[df['City_clean'] == city_name_clean]
+    city_data = df[city_mask]
 
     latitude = city_data["Latitude"].iloc[0]
     longitude = city_data["Longitude"].iloc[0]
@@ -61,11 +68,11 @@ def predict_wind_energy(city_name, rotor_radius, efficiency=35):
                      "Pressure", "WindDir_X", "WindDir_Y"]
         )
 
-        pred = model.predict(input_df)[0]
-        wind_speeds.append(pred)
+        wind_speeds.append(model.predict(input_df)[0])
 
+    # --------------------- Energy Calculation ---------------------
     air_density = 1.225
-    rotor_area = np.pi * rotor_radius**2
+    rotor_area = np.pi * rotor_radius ** 2
     Cp = efficiency / 100
 
     avg_days = [31,28,31,30,31,30,31,31,30,31,30,31]
@@ -82,23 +89,24 @@ def predict_wind_energy(city_name, rotor_radius, efficiency=35):
         "Energy Produced (kWh)": monthly_energy
     })
 
-    annual_energy = sum(monthly_energy)
-
-    return monthly_df, annual_energy
+    return monthly_df, sum(monthly_energy)
 
 
-# --------------------- Local Testing Only ---------------------
+# --------------------- Local CMD Testing ---------------------
 if __name__ == "__main__":
+
+    print("\n=== WIND ENERGY TEST MODE ===\n")
 
     city = input("Enter city name: ")
     radius = float(input("Enter rotor radius (m): "))
     eff = float(input("Enter efficiency (%): "))
 
-    monthly_df, annual_energy = predict_wind_energy(city, radius, eff)
+    result = predict_wind_energy(city, radius, eff)
 
-    if monthly_df is None:
-        print(annual_energy)
+    if result[0] is None:
+        print(result[1])
     else:
-        print("\nMonthly Prediction:\n")
-        print(monthly_df)
-        print(f"\nAnnual Energy Output: {annual_energy:.2f} kWh")
+        df_out, total = result
+        print("\nMONTHLY OUTPUT:\n")
+        print(df_out)
+        print(f"\nANNUAL ENERGY OUTPUT: {total:.2f} kWh")
